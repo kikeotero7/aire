@@ -1161,9 +1161,8 @@ async function revalidate(){
   } catch(e){}
 }
 function paywall(why){
-  const pay = LIVE
-    ? `<a class="btn btn-primary btn-block" data-pay href="${esc(checkoutHref())}" target="_blank" rel="noopener" style="text-decoration:none">Desbloquear por ${priceNow()}</a>`
-    : `<button class="btn btn-primary btn-block" data-pay>Desbloquear por ${priceNow()}</button>`;
+  // Siempre botón (no enlace): el pago solo se abre tras marcar la casilla de activación inmediata
+  const pay = `<button class="btn btn-primary btn-block" data-pay>Desbloquear por ${priceNow()}</button>`;
   const pending = LIVE && S.pendingAt ? `<p class="small" style="margin:10px 0 0; color:var(--accent)"><b>Esperando la confirmación del pago…</b> Se activa solo en cuanto se complete.</p>` : '';
   return `<div class="card paywall">
     <span class="label" style="color:var(--accent)">Aire para siempre</span>
@@ -1179,10 +1178,11 @@ function paywall(why){
   </div>`;
 }
 function bindPaywall(root){
-  root.querySelectorAll('[data-pay]').forEach(b => b.onclick = e => {
+  root.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
     if (!LIVE) return toast('El pago estará disponible muy pronto. Si tienes un código de invitación, escríbelo abajo.');
     const w = b.closest('.paywall')?.querySelector('[data-waiver]');
-    if (w && !w.checked) { e.preventDefault(); w.focus(); return toast('Marca la casilla de activación inmediata para continuar con el pago.'); }
+    if (w && !w.checked) { w.focus(); return toast('Marca la casilla de activación inmediata para continuar con el pago.'); }
+    window.open(checkoutHref(), '_blank', 'noopener');
     S.pendingAt = Date.now(); save(); pollClaim();
   });
   root.querySelectorAll('[data-code]').forEach(b => b.onclick = () => {
