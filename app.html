@@ -1161,9 +1161,8 @@ async function revalidate(){
   } catch(e){}
 }
 function paywall(why){
-  const pay = LIVE
-    ? `<a class="btn btn-primary btn-block" data-pay href="${esc(checkoutHref())}" target="_blank" rel="noopener" style="text-decoration:none">Desbloquear por ${priceNow()}</a>`
-    : `<button class="btn btn-primary btn-block" data-pay>Desbloquear por ${priceNow()}</button>`;
+  // Siempre botón (no enlace): el pago solo se abre tras marcar la casilla de activación inmediata
+  const pay = `<button class="btn btn-primary btn-block" data-pay>Desbloquear por ${priceNow()}</button>`;
   const pending = LIVE && S.pendingAt ? `<p class="small" style="margin:10px 0 0; color:var(--accent)"><b>Esperando la confirmación del pago…</b> Se activa solo en cuanto se complete.</p>` : '';
   return `<div class="card paywall">
     <span class="label" style="color:var(--accent)">Aire para siempre</span>
@@ -1171,6 +1170,7 @@ function paywall(why){
     <div class="price" style="margin-top:10px">${priceNow()}<small> · pago único, para siempre</small></div>
     ${isLaunch() ? `<p class="small" style="margin:4px 0 0"><b>Precio de lanzamiento hasta el ${launchDate()}.</b> Después, ${eur(CONFIG.price)}.</p>` : ''}
     <ul class="checks"><li>Contador, ahorro y check-in diario sin límite</li><li>Los 10 hitos de salud, hasta los 15 años</li><li>Diario con detonantes y horas críticas</li><li>Metas de ahorro y 9 logros</li><li>Sin suscripciones ni anuncios</li></ul>
+    <label class="small" style="display:flex; gap:10px; align-items:flex-start; margin:12px 0 10px; text-align:left"><input type="checkbox" data-waiver style="width:20px; height:20px; flex:none; margin-top:2px; accent-color:var(--accent)"> <span>Quiero que Aire Pro se active al momento y sé que, una vez activado, pierdo el derecho legal de desistimiento. Mantengo los 14 días de garantía de devolución.</span></label>
     ${pay}${pending}
     <div class="code-row"><input id="codeIn" placeholder="${LIVE ? 'Licencia del email o código de invitación' : 'Código de invitación'}" aria-label="Licencia o código de desbloqueo" autocomplete="off" style="min-height:46px; border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:0 12px; min-width:0"><button class="btn btn-ghost" data-code>Activar</button></div>
     <p class="small muted" style="margin:10px 0 0">${LIVE ? 'Pago seguro con Lemon Squeezy. Recibes tu licencia por email para usarla también en otro móvil.' : 'El pago con tarjeta estará disponible muy pronto.'}</p>
@@ -1180,6 +1180,9 @@ function paywall(why){
 function bindPaywall(root){
   root.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
     if (!LIVE) return toast('El pago estará disponible muy pronto. Si tienes un código de invitación, escríbelo abajo.');
+    const w = b.closest('.paywall')?.querySelector('[data-waiver]');
+    if (w && !w.checked) { w.focus(); return toast('Marca la casilla de activación inmediata para continuar con el pago.'); }
+    window.open(checkoutHref(), '_blank', 'noopener');
     S.pendingAt = Date.now(); save(); pollClaim();
   });
   root.querySelectorAll('[data-code]').forEach(b => b.onclick = () => {
@@ -1221,7 +1224,7 @@ function openProfile(fromDemo){
       <label style="display:flex; gap:10px; align-items:center; font-size:.92rem"><input type="checkbox" id="fVoice" ${S.voice === false ? '' : 'checked'} style="width:20px; height:20px; accent-color:var(--accent)"> Que Airi me hable en voz alta</label>
       <button class="btn btn-primary btn-block" type="submit">${fromDemo ? 'Empezar mi contador' : 'Guardar'}</button>
       <button class="btn btn-ghost btn-block" type="button" data-close>Cancelar</button>
-    </form>`);
+    </form>${fromDemo ? `<p class="foot-note">Aire es para mayores de 18 años y no sustituye el consejo médico.<br><a href="../legal/#aviso" target="_blank" rel="noopener">Aviso legal</a> · <a href="../legal/#privacidad" target="_blank" rel="noopener">Privacidad</a> · <a href="../legal/#condiciones" target="_blank" rel="noopener">Condiciones</a> · <a href="../legal/#cookies" target="_blank" rel="noopener">Cookies</a></p>` : ''}`);
   // Muestra solo los campos del hábito elegido
   let hab = h0;
   const setHab = v => {
