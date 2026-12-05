@@ -1,6 +1,6 @@
 // Aire · funciona sin conexión: guarda la app en caché y la sirve aunque no haya red.
-const CACHE = 'aire-v19';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', '../img/airi-feliz.webp', '../img/airi-celebra.webp', '../img/airi-medalla.webp', '../img/pulmones.webp', '../img/logo-pulmones.webp', '../img/portada-pareja-900.webp', '../img/portada-fusionada-900.webp'];
+const CACHE = 'aire-v20';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', '../img/airi-feliz.webp', '../img/airi-celebra.webp', '../img/airi-medalla.webp', '../img/pulmones.webp', '../img/logo-pulmones.webp', '../img/portada-pareja-900.webp', '../img/portada-fusionada-900.webp', '../fonts/fonts.css', '../fonts/bricolage-grotesque-400-800-latin.woff2', '../fonts/figtree-400-700-latin.woff2', '../fonts/dm-mono-400-latin.woff2', '../fonts/dm-mono-500-latin.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

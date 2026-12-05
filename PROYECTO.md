@@ -45,10 +45,10 @@ Se edita siempre la fuente y se ejecuta `./build.sh`, que genera `index.html`, `
 - [ ] Lemon Squeezy: tienda, producto Aire Pro 9,99 €, licencias (3 activaciones), descuento LANZAMIENTO.
 - [ ] Cloudflare: desplegar `worker/`, webhook de Lemon Squeezy, pegar URLs en `CONFIG` de `app.html`.
 - [ ] Compra de prueba en modo test con la tarjeta 4242 4242 4242 4242.
-- [ ] (Opcional) Alojar las tipografías en el propio sitio y borrar el apartado 5 de la privacidad.
+- [x] Tipografías alojadas en `fonts/` y apartado 5 de la privacidad cambiado (05-12-2026).
 
 - [ ] **Google Play:** cuenta de Play Console (personal), paquete con PWABuilder, prueba cerrada 12 personas × 14 días. Guía completa en `GOOGLE_PLAY.md`.
-- [ ] Alojar las tipografías en el propio sitio antes de enviar el formulario de seguridad de datos de Google Play.
+- [x] Tipografías alojadas en el propio sitio (05-12-2026): ya no se carga nada de Google.
 
 - [ ] **Portada:** silueta de mujer con bosque en los pulmones (y versión con hombre espalda con espalda, ya generada en Figma "Aire · Propuestas de foto de portada"). Falta exportarla a resolución completa y colocarla en `.hero-visual` añadiendo la clase `has-photo`.
 
