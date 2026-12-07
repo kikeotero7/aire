@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aire.kreadigitalstudio.es/sitemap.xml

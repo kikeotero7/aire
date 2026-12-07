@@ -61,7 +61,7 @@ Una app de KREAVANCE.
 
 ## 4. Formularios de Play Console (respuestas)
 - **Seguridad de los datos:** la app no recopila ni comparte datos personales; todo se guarda en el dispositivo.
-  *Antes de enviarlo, alojar las tipografías en el propio sitio (pendiente) para no cargar recursos de Google Fonts.*
+  *Tipografías ya alojadas en el propio sitio (05-12-2026): no se carga nada de Google Fonts.*
 - **Clasificación de contenido:** sin violencia, sexo, apuestas ni compras de contenido para adultos. Menciona el tabaco solo para dejarlo.
 - **Público objetivo:** mayores de 18 años.
 - **Anuncios:** no contiene anuncios.
